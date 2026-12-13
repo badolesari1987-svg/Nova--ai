@@ -13,6 +13,7 @@
     "@capacitor/core": "^9.2.0",
     "@google/genai": "latest",
     "dotenv": "latest",
-    "express": "latest"
+    "express": "latest",
+"cors": "latest"
   }
 }
