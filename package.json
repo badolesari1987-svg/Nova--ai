@@ -8,6 +8,9 @@
     "dev": "node --watch server.js"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "@google/genai": "latest",
     "dotenv": "latest",
     "express": "latest"
