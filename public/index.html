@@ -17,7 +17,7 @@
 <button class="card" data-q="Help me write a professional email requesting a meeting."><b>⌁ Write with me</b><span>Draft, improve and brainstorm</span></button>
 <button class="card" data-q="Create a 7-day study plan for an exam."><b>▦ Make a study plan</b><span>Turn goals into a practical plan</span></button>
 <button class="card" data-q="Give me five creative ideas for a new project."><b>✦ Explore ideas</b><span>Think through possibilities</span></button></div>
-<div class="composer"><textarea id="input" placeholder="Message NOVA AI…" rows="2"></textarea><div class="bottom"><span>Enter to send · Shift + Enter for new line</span><button class="send" id="send">Send ↗</button></div></div>
+<div class="composer"><textarea id="input" placeholder="Message NOVA AI…" rows="2"></textarea><div class="bottom"><span>Enter to send · Shift + Enter for new line</span><button class="send" id="send">Send ↗</button><button id="voice" type="button">🎤</button></div></div>
 <div class="foot">Powered by Google Gemini · NOVA AI preview</div></section></main></div>
 <script>
 const input=document.getElementById('input'),chat=document.getElementById('chat'),send=document.getElementById('send'),statusEl=document.getElementById('status');
@@ -28,4 +28,42 @@ try{const r=await fetch('https://nova-ai-3y3p.onrender.com/api/chat',{method:'PO
 send.addEventListener('click',()=>submit());input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();}});document.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>submit(b.dataset.q)));
 document.getElementById('new').addEventListener('click',()=>{history=[];chat.innerHTML='';document.getElementById('welcome').style.display='block';document.getElementById('cards').style.display='grid';input.value='';input.focus();});
 fetch('https://nova-ai-3y3p.onrender.com/api/health').then(r=>r.json()).then(d=>{statusEl.textContent=d.configured?'Gemini connected':'API key needed';if(!d.configured)statusEl.style.color='#ffd18b';}).catch(()=>{statusEl.textContent='Server offline';statusEl.style.color='#ffaaa9';});
-</script></body></html>
+const voiceBtn = document.getElementById('voice');
+
+voiceBtn.addEventListener('click', () => {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert('Voice recognition is not supported in this browser.');
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'hi-IN';
+  recognition.interimResults = false;
+
+  recognition.onresult = (event) => {
+    input.value = event.results[0][0].transcript;
+    submit();
+  };
+
+  recognition.onerror = () => {
+    alert('Voice recognition failed. Please try again.');
+  };
+
+  recognition.start();
+});
+
+const voiceObserver = new MutationObserver(() => {
+  const messages = chat.querySelectorAll('.msg:not(.user)');
+  const lastMessage = messages[messages.length - 1];
+
+  if (lastMessage && lastMessage.textContent.trim()) {
+    speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(lastMessage.textContent);
+    speech.lang = 'hi-IN';
+    speechSynthesis.speak(speech);
+  }
+});
+
+voiceObserver.observe(chat, { childList: true });</script></body></html>
