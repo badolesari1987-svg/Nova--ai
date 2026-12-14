@@ -58,7 +58,7 @@ const voiceObserver = new MutationObserver(() => {
   const messages = chat.querySelectorAll('.msg:not(.user)');
   const lastMessage = messages[messages.length - 1];
 
-  if (lastMessage && lastMessage.textContent.trim() && !lastMessage.textContent.includes('NOVA is thinking')) {
+  if (lastMessage && lastMessage.textContent.trim()) {
     speechSynthesis.cancel();
     const speech = new SpeechSynthesisUtterance(lastMessage.textContent);
     speech.lang = 'hi-IN';
@@ -66,4 +66,4 @@ const voiceObserver = new MutationObserver(() => {
   }
 });
 
-voiceObserver.observe(chat, { childList: true, subtree: true });
+voiceObserver.observe(chat, { childList: true });
